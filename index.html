@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SnowStamp 重置密码</title><style>body{font-family:-apple-system,sans-serif;background:#0b1220;color:#fff;display:flex;justify-content:center;padding:40px 20px}.card{max-width:380px;width:100%}input{width:100%;padding:14px;margin:8px 0;border-radius:12px;border:1px solid #334;background:#131c2e;color:#fff;box-sizing:border-box}button{width:100%;padding:14px;border:0;border-radius:12px;background:#2f7bff;color:#fff;font-size:16px}#msg{margin-top:14px;line-height:1.6}</style></head><body><div class="card"><h2>SnowStamp 重置密码</h2><p>输入新密码，提交后回 App 用新密码登录。</p><input id="p1" type="password" placeholder="新密码（至少 6 位）"><input id="p2" type="password" placeholder="再输入一次"><button id="b">确认重置</button><div id="msg"></div></div><script>
+const ANON="sb_publishable_gR_3gV4c4f4j8vH9lM9dKQ_hM6dGk7w";
+const h=new URLSearchParams(location.hash.slice(1));const token=h.get("access_token");const msg=document.getElementById("msg");
+if(!token){msg.textContent="链接无效或已过期，请回 App 重新申请重置邮件。";}
+document.getElementById("b").onclick=async()=>{const p1=document.getElementById("p1").value,p2=document.getElementById("p2").value;
+if(p1.length<6){msg.textContent="密码至少 6 位。";return;}
+if(p1!==p2){msg.textContent="两次输入不一致。";return;}
+msg.textContent="提交中…";
+const r=await fetch("https://vmhbyssxgoimttffikkq.supabase.co/auth/v1/user",{method:"PUT",headers:{"apikey":"sb_publishable_gR_3gV4c4f4j8vH9lM9dKQ_hM6dGk7w","Authorization":"Bearer "+token,"Content-Type":"application/json"},body:JSON.stringify({password:p1})});
+if(r.ok){msg.textContent="重置成功，回 SnowStamp App 用新密码登录。";}else{const t=await r.text();msg.textContent="重置失败："+t;}};
+</script></body></html>
